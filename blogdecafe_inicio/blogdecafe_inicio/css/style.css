@@ -1,0 +1,298 @@
+:root {
+    --fuenteHeading: 'PT Sans', sans-serif;
+    --fuenteParrafos: 'Open Sans', sans-serif;
+
+    --primario: #784D3C;
+    --blanco: #ffffff;
+    --gris: #e1e1e1;
+    --negro: #000000;
+}
+
+html {
+    box-sizing: border-box;
+    font-size: 62.5%; /*para que 1 rem sea igual a 10px*/
+}
+
+*,*:before, *:after {
+    box-sizing: inherit;
+}
+
+body {
+    font-family: var(--fuenteParrafos);
+    font-size: 1.6rem;
+    line-height: 2; /*Interlineado*/
+}
+
+/* GLOBALES */
+.contenedor {
+    max-width: 120rem;
+    width: 90%;
+    margin: 0 auto;
+}
+
+a { 
+    text-decoration: none; /* le saca todos los intelineados a los enlaces */
+}
+
+h1, h2, h3, h4 {
+    font-family: var(--fuenteHeading); /* tipo de letra */
+    line-height: 1.2;
+}
+
+h1 {
+    font-size: 4.8rem; /* tamaño de fuente */
+}
+
+h2 {
+    font-size: 4rem;
+}
+
+h3 {
+    font-size: 3.2rem;
+}
+
+h4 {
+    font-size: 2.8rem;
+}
+
+img {
+    max-width: 100%;
+}
+
+/* UTILIDADES */
+.no-margin {
+    margin: 0; /* eliminamos los margenes */
+}
+
+.no-padding {
+    padding: 0; /* eliminamos el padding */
+}
+
+.centrar-texto {
+    text-align: center;
+}
+
+/* HEADER */ 
+.webp .header {
+    background-image: url(../img/banner.webp);
+}
+
+.no-webp .header {
+    background-image: url(../img/banner.jpg); /*insertamos una imagen*/
+}
+
+.header {
+    background-image: url(../img/banner.jpg);
+    height: 60rem; /*le damos altura a la imagen */
+    background-size: cover; /*para que tome todo el espacio disponible*/
+    background-repeat: no-repeat;
+    background-position: center center; /*va dos veces center porque uno te lo ubica del eje de la x y el otro de la y*/
+}
+
+.header__texto {
+    text-align: center; /*alineamos el texto al centro */
+    color: var(--blanco);
+    margin-top: 5rem; /* separacion de arriba */
+}
+
+@media (min-width: 768px) {
+    .header__texto {
+        margin-top: 15rem; /* separacion de arriba */
+    }
+}
+
+.barra {
+    padding-top: 4rem;
+}
+
+@media (min-width: 768px) {
+    .barra {
+        display: flex;
+        justify-content: space-between; /*alineamos horizontalmente*/
+        align-items: center; /*alineamos verticalmente*/
+    }
+}
+
+.logo {
+    color: var(--blanco);
+}
+
+.logo__nombre {
+    font-weight: 400; /*ancho de la letra*/
+}
+
+.logo__bold {
+    font-weight: 700; /*ancho de la letra*/
+}
+
+@media (min-width: 768px) {
+    .navegacion {
+        display: flex;
+        gap: 2rem;
+    }
+}
+
+.navegacion__enlace {
+    display: block; /*los ubica uno encima del otro*/
+    text-align: center; /*alinea al centro el texto*/
+    font-size: 1.8rem; /*tamaño de la letra*/
+    color: var(--blanco);
+}
+
+@media (min-width: 768px) {
+    .contenido-principal {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        column-gap: 4rem;
+    }
+}
+
+.entrada {
+    border-bottom: 1px solid var(--gris) ; /*agregamos borde en la parte superior, primero se pasa el ancho del borde (1px), tipo de borde (solid) y el color (red) */
+    margin-bottom: 2rem; /*le da borde (espacio) para arriba*/
+}
+
+.entrada:last-of-type { /*"last-of-type" este selector sirve para elegir el utlimo que tenga la clase "entrada"*/
+    border: none;
+    margin-bottom: 0;
+}
+
+.boton {
+    display: block;
+    font-family: var(--fuenteHeading);
+    color: var(--blanco);
+    text-align: center;
+    padding: 1rem 3rem; /*padding: 1rem arriba y abajo 3rem izq y der*/
+    font-size: 1.8rem; /*tamaño de la letra*/
+    text-transform: uppercase; /*pasa la letra a todo mayuscula*/
+    font-weight: 700; /*ancho de la letra (negrita)*/
+    margin-bottom: 2rem; /*separacion*/
+    border: none;
+}
+
+@media (min-width: 768px) {
+    .boton {
+        display: inline-block;
+    }
+}
+
+.boton:hover {
+    cursor: pointer;
+}
+
+.boton--primario {
+    background-color: var(--negro);
+}
+
+.boton--secundario {
+    background-color: var(--primario);
+}
+
+.cursos {
+    list-style: none;
+}
+
+.widget-curso {
+    border-bottom: 1px solid var(--gris);
+    margin-bottom: 2rem;
+}
+
+.widget-curso:last-of-type {
+    border: none;
+    margin-bottom: 0;
+}
+
+.widget-curso__label {
+    font-family: var(--fuenteHeading);
+    font-weight: bold;
+}
+
+.widget-curso__info {
+    font-weight: normal;
+}
+
+.widget-curso__label,
+.widget-curso__info {
+    font-size: 2rem;
+}
+
+.footer {
+    background-color: var(--negro);
+    padding-bottom: 3.5rem;
+    margin-top: 4rem;
+}
+
+/* SOBRE NOSOTROS */ 
+@media (min-width: 768px) {
+    .sobre-nosotros {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        column-gap: 2rem;
+    }
+}
+
+/* CURSOS */
+.curso {
+    padding: 3rem 0;
+    border-bottom: 1px solid var(--gris);
+} 
+
+@media (min-width: 768px) {
+    .curso {
+        display: grid;
+        grid-template-columns: 1fr 2fr;
+        column-gap: 2rem;
+    }
+}
+
+.curso:last-of-type {
+    border: none;
+}
+
+.curso__label {
+    font-family: var(--fuenteHeading);
+    font-weight: bold;
+}
+
+.curso__info {
+    font-weight: normal;
+}
+
+.curso__label,
+.curso__info {
+    font-size: 2rem;
+}
+
+/* CONTACTO */
+.contacto-bg {
+    background-image: url(../img/contacto.jpg);
+    height: 40rem;
+    background-size: cover;
+}
+
+.formulario {
+    background-color: var(--blanco);
+    margin: -5rem auto 0 auto;
+    width: 95%;
+    padding: 5rem;
+}
+
+.campo {
+    display: flex;
+    margin-bottom: 2rem;
+    gap: 2rem;
+}
+
+.campo__label {
+    flex: 0 0 9rem;
+    text-align: right;
+}
+
+.campo__field {
+    flex: 1;
+    border: 1px solid var(--gris);
+}
+
+.campo__field--textarea {
+    height: 20rem;
+}
